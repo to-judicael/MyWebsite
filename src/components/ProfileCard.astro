@@ -1,17 +1,15 @@
 ---
-
+import { Image } from "astro:assets";
+import { t } from "../data/i18n";
+import me from "../assets/me.webp";
 ---
 
 <div
-  class="glass-card col-span-1 md:col-span-2 md:row-span-2 bg-mint-100 dark:bg-emerald-900/40 rounded-3xl p-8 relative overflow-hidden opacity-0 animate-drop-bounce delay-100 flex flex-col justify-between group cursor-pointer"
-  onclick="scrollToSection('about-detail')"
+  class="card col-span-1 md:col-span-2 md:row-span-2 bg-accent-50 dark:bg-slate-800 p-8 relative overflow-hidden animate-fade-up delay-1 flex flex-col justify-between"
 >
   <div class="relative z-10">
-    <p
-      class="text-lg font-medium text-mint-900 dark:text-mint-100 mb-2"
-      data-i18n="hi_i_am"
-    >
-      Hi, I am
+    <p class="text-lg font-medium text-accent-700 dark:text-accent-400 mb-2" data-i18n="hi_i_am">
+      {t("hi_i_am")}
     </p>
     <h1
       class="text-5xl md:text-7xl font-serif italic font-bold text-slate-900 dark:text-white mb-6 tracking-tight"
@@ -22,38 +20,45 @@
       class="text-slate-700 dark:text-slate-300 max-w-sm text-lg leading-relaxed"
       data-i18n="profile_desc"
     >
-      As a computer science student at Paris-Saclay, I enjoy designing
-      comprehensive solutions and tackling technical challenges. I am always
-      eager to learn and discover new technologies.
+      {t("profile_desc")}
     </p>
   </div>
 
   <div class="flex gap-3 mt-8 relative z-10">
     <a
       href="https://github.com/judicael-to"
-      class="w-12 h-12 bg-white/50 dark:bg-black/30 rounded-xl flex items-center justify-center hover:bg-white dark:hover:bg-black/50 transition-colors text-xl"
+      target="_blank"
+      rel="noopener"
+      aria-label="GitHub"
+      class="w-12 h-12 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-xl flex items-center justify-center hover:bg-slate-900 hover:text-white hover:border-slate-900 dark:hover:bg-white dark:hover:text-slate-900 transition-colors text-xl"
     >
       <i class="fab fa-github"></i>
     </a>
     <a
       href="https://www.linkedin.com/in/judicael-to/"
-      class="w-12 h-12 bg-white/50 dark:bg-black/30 rounded-xl flex items-center justify-center hover:bg-white dark:hover:bg-black/50 transition-colors text-xl"
+      target="_blank"
+      rel="noopener"
+      aria-label="LinkedIn"
+      class="w-12 h-12 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-xl flex items-center justify-center hover:bg-slate-900 hover:text-white hover:border-slate-900 dark:hover:bg-white dark:hover:text-slate-900 transition-colors text-xl"
     >
       <i class="fab fa-linkedin-in"></i>
     </a>
+    <a
+      href="/CV.pdf"
+      target="_blank"
+      aria-label="CV"
+      class="h-12 px-4 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-900 hover:text-white hover:border-slate-900 dark:hover:bg-white dark:hover:text-slate-900 transition-colors font-medium"
+    >
+      <i class="far fa-file-lines"></i> CV
+    </a>
   </div>
 
-  <!-- Profile Photo -->
-  <img
-    src="/cestmoiwesh.webp"
+  <Image
+    src={me}
     alt="Judicael"
-    class="absolute bottom-0 right-0 w-64 md:w-128 h-auto object-cover transform translate-y-4 translate-x-4 md:translate-x-0"
+    width={900}
+    loading="eager"
+    class="absolute bottom-0 right-0 w-64 md:w-128 h-auto object-cover translate-y-4 translate-x-4 md:translate-x-0 pointer-events-none"
     style="-webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0, 0, 0) 60%), linear-gradient(to right, transparent, rgb(0, 0, 0) 60%); mask-image: linear-gradient(to bottom, transparent, rgb(0, 0, 0) 60%), linear-gradient(to right, transparent, rgb(0, 0, 0) 60%); -webkit-mask-composite: source-in; mask-composite: intersect;"
   />
-
-  <!-- Decorative Circle -->
-  <div
-    class="absolute -top-20 -right-20 w-64 h-64 bg-white/20 rounded-full blur-3xl"
-  >
-  </div>
 </div>

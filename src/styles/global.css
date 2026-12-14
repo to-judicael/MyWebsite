@@ -7,105 +7,103 @@
     --font-sans: 'Outfit', sans-serif;
     --font-serif: 'Playfair Display', serif;
 
-    --color-mint-100: #d4f5dd;
-    --color-mint-200: #bbf0c8;
-    --color-mint-900: #1a4a2b;
+    /* Une seule couleur d'accent pour tout le site */
+    --color-accent-50: #ecfdf5;
+    --color-accent-100: #d1fae5;
+    --color-accent-200: #a7f3d0;
+    --color-accent-400: #34d399;
+    --color-accent-500: #10b981;
+    --color-accent-600: #059669;
+    --color-accent-700: #047857;
+    --color-accent-900: #064e3b;
 
-    --color-sky-100: #cbecfd;
-    --color-sky-200: #a8defc;
-    --color-sky-900: #1e3a8a;
+    --animate-fade-up: fade-up 0.6s ease-out both;
 
-    --color-indigo-100: #e0e7ff;
-    --color-indigo-200: #c7d2fe;
-    --color-indigo-900: #312e81;
-
-    --color-peach-100: #fcedd0;
-    --color-peach-200: #f9dbc0;
-    --color-peach-900: #7c2d12;
-
-    --color-rose-100: #fce7f3;
-    --color-rose-200: #fbcfe8;
-    --color-rose-900: #831843;
-
-    --color-card: rgba(255, 255, 255, 0.6);
-
-    --animate-drop-bounce: drop 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    --animate-float: float 6s ease-in-out infinite;
-    --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    
-    @keyframes drop {
-        0% { transform: translateY(-120vh) rotate(-5deg); opacity: 0; }
-        100% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    }
-    
-    @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
+    @keyframes fade-up {
+        from { transform: translateY(12px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
     }
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-/* Hide scrollbar for IE, Edge and Firefox */
-.no-scrollbar {
-    -ms-overflow-style: none;
-    /* IE and Edge */
-    scrollbar-width: none;
-    /* Firefox */
-}
-
-/* Dot pattern background */
+/* Fond pointillé discret */
 .bg-dot-pattern {
-    background-image: radial-gradient(#c0b59f 1px, transparent 1px);
+    background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
     background-size: 24px 24px;
     background-attachment: fixed;
 }
 
 :root.dark .bg-dot-pattern {
-    background-image: radial-gradient(#616d90 1px, transparent 1px);
-    background-attachment: fixed;
+    background-image: radial-gradient(#334155 1px, transparent 1px);
 }
 
-.glass-card {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    transition: all 0.3s ease;
+@layer components {
+/* Carte de base : fond uni, bordure fine. Aucun halo, aucune ombre colorée. */
+.card {
+    border-radius: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #e7e5e4;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-:root.dark .glass-card {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+:root.dark .card {
+    background-color: #1e293b;
+    border-color: #334155;
 }
 
-.glass-card:hover {
-    transform: translateY(-5px) scale(1.01);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+/* Carte cliquable : au survol, seule la bordure prend la couleur d'accent. */
+.card-link {
+    cursor: pointer;
 }
 
-/* Staggered animation delays */
-.delay-100 {
-    animation-delay: 100ms;
+.card-link:hover,
+.card-link:focus-visible {
+    border-color: var(--color-accent-500);
+    outline: none;
 }
 
-.delay-200 {
-    animation-delay: 200ms;
+/* Pastille (technos, tags) */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: #f5f5f4;
+    color: #44403c;
 }
 
-.delay-300 {
-    animation-delay: 300ms;
+:root.dark .chip {
+    background-color: #0f172a;
+    color: #cbd5e1;
+}
 }
 
-.delay-400 {
-    animation-delay: 400ms;
+/* Apparition au défilement */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
-.delay-500 {
-    animation-delay: 500ms;
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
 }
 
-.delay-600 {
-    animation-delay: 600ms;
+/* Délais d'apparition des cartes du haut */
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+.delay-5 { animation-delay: 300ms; }
+.delay-6 { animation-delay: 360ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .reveal { opacity: 1; transform: none; }
 }

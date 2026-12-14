@@ -1,0 +1,122 @@
+---
+import { t, type Key } from "../data/i18n";
+
+interface Item {
+  date: Key | string;
+  dateIsKey?: boolean;
+  title: Key;
+  place?: Key | string;
+  placeIsKey?: boolean;
+  desc?: Key;
+  bullets?: Key[];
+  chips?: string[];
+  kind: "edu" | "job";
+  upcoming?: boolean;
+}
+
+const items: Item[] = [
+  {
+    kind: "job",
+    upcoming: true,
+    date: "next_date",
+    dateIsKey: true,
+    title: "next_title",
+    desc: "next_desc",
+  },
+  {
+    kind: "job",
+    date: "job855_date",
+    dateIsKey: true,
+    title: "job855_title",
+    place: "job855_place",
+    placeIsKey: true,
+    bullets: ["job855_1", "job855_2", "job855_3"],
+    chips: ["Shopify", "Liquid", "JavaScript", "HTML/CSS"],
+  },
+  {
+    kind: "edu",
+    date: "2024 – 2027",
+    title: "but_title",
+    desc: "but_desc",
+    chips: ["Algorithmique", "Java", "C", "Bases de données", "Web", "Architecture logicielle"],
+  },
+  {
+    kind: "edu",
+    date: "2021 – 2024",
+    title: "bac_title",
+    desc: "bac_desc",
+  },
+];
+---
+
+<section id="parcours" class="py-20 scroll-mt-8 reveal">
+  <div class="flex items-end gap-4 mb-12 relative">
+    <h2
+      class="text-6xl md:text-8xl font-serif font-bold text-stone-200 dark:text-slate-800 select-none absolute -z-10 -top-6 md:-top-10"
+      data-i18n="exp_kicker"
+    >
+      {t("exp_kicker")}
+    </h2>
+    <h2 class="text-3xl md:text-4xl font-bold pl-2" data-i18n="exp_title">{t("exp_title")}</h2>
+    <div class="h-px bg-stone-300 dark:bg-slate-700 grow mb-4 ml-4"></div>
+  </div>
+
+  <ol class="relative border-l border-stone-300 dark:border-slate-700 ml-3 md:ml-5 space-y-6">
+    {
+      items.map((item) => (
+        <li class="pl-8 md:pl-10 relative">
+          <span
+            class:list={[
+              "absolute -left-[13px] top-6 w-6 h-6 rounded-full flex items-center justify-center text-[10px] border",
+              item.upcoming
+                ? "bg-white dark:bg-slate-900 border-dashed border-accent-500 text-accent-600"
+                : "bg-accent-600 border-accent-600 text-white",
+            ]}
+          >
+            <i class={item.kind === "edu" ? "fas fa-graduation-cap" : "fas fa-briefcase"} />
+          </span>
+          <div class:list={["card p-6 md:p-8", item.upcoming && "border-dashed"]}>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+              <h3 class="text-xl font-bold" data-i18n={item.title}>
+                {t(item.title)}
+              </h3>
+              <span
+                class="chip"
+                data-i18n={item.dateIsKey ? item.date : undefined}
+              >
+                {item.dateIsKey ? t(item.date as Key) : item.date}
+              </span>
+            </div>
+            {item.place && (
+              <p
+                class="text-sm font-medium text-accent-700 dark:text-accent-400 mb-2"
+                data-i18n={item.placeIsKey ? item.place : undefined}
+              >
+                {item.placeIsKey ? t(item.place as Key) : item.place}
+              </p>
+            )}
+            {item.desc && (
+              <p class="text-slate-600 dark:text-slate-300" data-i18n={item.desc}>
+                {t(item.desc)}
+              </p>
+            )}
+            {item.bullets && (
+              <ul class="mt-2 space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-5 marker:text-accent-500">
+                {item.bullets.map((b) => (
+                  <li data-i18n={b}>{t(b)}</li>
+                ))}
+              </ul>
+            )}
+            {item.chips && (
+              <div class="flex flex-wrap gap-2 mt-4">
+                {item.chips.map((c) => (
+                  <span class="chip">{c}</span>
+                ))}
+              </div>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
