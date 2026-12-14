@@ -1,77 +1,59 @@
 ---
+import { t } from "../data/i18n";
 
+const tools = [
+  { label: "Python", icon: "fab fa-python" },
+  { label: "Java", icon: "fab fa-java" },
+  { label: "SQL", icon: "fas fa-database" },
+  { label: "React", icon: "fab fa-react" },
+  { label: "Git", icon: "fab fa-git-alt" },
+  { label: "Docker", icon: "fab fa-docker" },
+];
+const interests = [
+  { key: "coding", icon: "fas fa-code" },
+  { key: "tennis", icon: "fas fa-table-tennis-paddle-ball" },
+  { key: "music", icon: "fas fa-music" },
+  { key: "video_games", icon: "fas fa-gamepad" },
+] as const;
 ---
 
-<div
-  class="glass-card col-span-1 md:col-span-1 md:row-span-2 bg-indigo-200 dark:bg-indigo-900/40 rounded-3xl p-6 opacity-0 animate-drop-bounce delay-300 flex flex-col cursor-pointer group"
-  onclick="scrollToSection('skills-detail')"
+<a
+  href="#competences"
+  class="card card-link col-span-1 md:row-span-2 p-6 bg-indigo-200 dark:bg-indigo-900/40 border-white/60 dark:border-white/10 backdrop-blur-md hover:border-indigo-400 animate-fade-up delay-3 flex flex-col group"
 >
-  <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-    <span data-i18n="about_me">About me</span>
-    <i
-      class="fas fa-arrow-right -rotate-45 opacity-0 group-hover:opacity-100 transition-opacity text-sm"
-    ></i>
+  <h2 class="text-xl font-bold mb-5 flex items-center justify-between">
+    <span data-i18n="about_me">{t("about_me")}</span>
+    <i class="fas fa-arrow-down text-sm text-slate-400 group-hover:text-indigo-700 transition-colors"></i>
   </h2>
 
-  <div class="mb-6">
-    <p
-      class="text-xs font-semibold text-indigo-900 dark:text-indigo-100 mb-2 uppercase opacity-70"
-      data-i18n="primary_tools"
-    >
-      Primary Tools
-    </p>
-    <div class="flex flex-wrap gap-2">
-      <span
-        class="bg-white/60 dark:bg-black/20 backdrop-blur-sm px-3 py-2 rounded-lg text-xl"
-        title="Python"><i class="fab fa-python"></i></span
-      >
-      <span
-        class="bg-white/60 dark:bg-black/20 backdrop-blur-sm px-3 py-2 rounded-lg text-xl font-serif font-bold"
-        title="C">C</span
-      >
-      <span
-        class="bg-white/60 dark:bg-black/20 backdrop-blur-sm px-3 py-2 rounded-lg text-xl"
-        title="Database"><i class="fas fa-database"></i></span
-      >
-      <span
-        class="bg-white/60 dark:bg-black/20 backdrop-blur-sm px-3 py-2 rounded-lg text-xl"
-        title="React"><i class="fab fa-react"></i></span
-      >
-    </div>
+  <p class="text-xs font-semibold text-indigo-900/70 dark:text-indigo-100/70 mb-2 uppercase tracking-wider" data-i18n="primary_tools">
+    {t("primary_tools")}
+  </p>
+  <div class="grid grid-cols-3 gap-2 mb-6">
+    {
+      tools.map((tool) => (
+        <span
+          class="bg-white/60 dark:bg-black/20 rounded-lg py-2 flex flex-col items-center gap-1 text-xl"
+          title={tool.label}
+        >
+          <i class={tool.icon} />
+          <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">{tool.label}</span>
+        </span>
+      ))
+    }
   </div>
 
-  <div class="grow">
-    <p
-      class="text-xs font-semibold text-indigo-900 dark:text-indigo-100 mb-2 uppercase opacity-70"
-      data-i18n="passions"
-    >
-      Passions
-    </p>
-    <ul class="space-y-2">
-      <li
-        class="flex items-center gap-2 text-sm bg-white/30 dark:bg-black/10 p-2 rounded-lg"
-      >
-        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-        <span data-i18n="coding">Coding</span>
-      </li>
-      <li
-        class="flex items-center gap-2 text-sm bg-white/30 dark:bg-black/10 p-2 rounded-lg"
-      >
-        <span class="w-2 h-2 rounded-full bg-purple-500"></span>
-        <span data-i18n="design">Design</span>
-      </li>
-      <li
-        class="flex items-center gap-2 text-sm bg-white/30 dark:bg-black/10 p-2 rounded-lg"
-      >
-        <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
-        <span data-i18n="tennis">Tennis</span>
-      </li>
-      <li
-        class="flex items-center gap-2 text-sm bg-white/30 dark:bg-black/10 p-2 rounded-lg"
-      >
-        <span class="w-2 h-2 rounded-full bg-pink-500"></span>
-        <span data-i18n="music">Music</span>
-      </li>
-    </ul>
-  </div>
-</div>
+  <p class="text-xs font-semibold text-indigo-900/70 dark:text-indigo-100/70 mb-2 uppercase tracking-wider" data-i18n="passions">
+    {t("passions")}
+  </p>
+  <ul class="space-y-2">
+    {
+      interests.map((item) => (
+        <li class="flex items-center gap-3 text-sm bg-white/60 dark:bg-black/20 px-3 py-2 rounded-lg">
+          <i class={`${item.icon} w-4 text-center text-indigo-600 dark:text-indigo-300`} />
+          <span data-i18n={item.key}>{t(item.key)}</span>
+        </li>
+      ))
+    }
+  </ul>
+</a>
