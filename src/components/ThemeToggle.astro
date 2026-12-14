@@ -2,8 +2,8 @@
 import { t } from "../data/i18n";
 ---
 
-<div class="card col-span-1 p-6 animate-fade-up delay-3 flex flex-col justify-center gap-2">
-  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="settings">
+<div class="card col-span-1 p-6 bg-sky-100 dark:bg-sky-900/40 border-white/60 dark:border-white/10 backdrop-blur-md animate-fade-up delay-3 flex flex-col justify-center gap-2">
+  <p class="text-xs font-semibold uppercase tracking-wider text-sky-900 dark:text-sky-100 mb-2" data-i18n="settings">
     {t("settings")}
   </p>
 
@@ -11,11 +11,11 @@ import { t } from "../data/i18n";
     id="theme-toggle"
     type="button"
     aria-label="Thème clair / sombre"
-    class="relative w-full h-10 bg-stone-100 dark:bg-slate-900 rounded-full p-1 flex items-center cursor-pointer"
+    class="relative w-full h-10 bg-white/50 dark:bg-black/30 rounded-full p-1 flex items-center cursor-pointer"
   >
     <span
       id="toggle-circle"
-      class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-white dark:bg-slate-700 border border-stone-200 dark:border-slate-600 rounded-full transition-transform duration-300"
+      class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-sky-300 dark:bg-sky-800 rounded-full transition-transform duration-300"
     ></span>
     <span class="flex-1 text-xs font-bold relative z-10 text-center" data-i18n="light">{t("light")}</span>
     <span class="flex-1 text-xs font-bold relative z-10 text-center" data-i18n="dark">{t("dark")}</span>
@@ -25,11 +25,11 @@ import { t } from "../data/i18n";
     id="lang-toggle"
     type="button"
     aria-label="Langue / Language"
-    class="relative w-full h-10 bg-stone-100 dark:bg-slate-900 rounded-full p-1 flex items-center cursor-pointer"
+    class="relative w-full h-10 bg-white/50 dark:bg-black/30 rounded-full p-1 flex items-center cursor-pointer"
   >
     <span
       id="lang-circle"
-      class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-white dark:bg-slate-700 border border-stone-200 dark:border-slate-600 rounded-full transition-transform duration-300"
+      class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-sky-300 dark:bg-sky-800 rounded-full transition-transform duration-300"
     ></span>
     <span class="flex-1 text-xs font-bold relative z-10 text-center">FR</span>
     <span class="flex-1 text-xs font-bold relative z-10 text-center">EN</span>

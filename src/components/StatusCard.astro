@@ -2,12 +2,12 @@
 import { t } from "../data/i18n";
 ---
 
-<div class="card col-span-1 p-6 animate-fade-up delay-4 flex flex-col justify-between">
+<div class="card col-span-1 p-6 bg-teal-100 dark:bg-teal-900/40 border-white/60 dark:border-white/10 backdrop-blur-md animate-fade-up delay-4 flex flex-col justify-between">
   <h3 class="font-bold text-lg" data-i18n="now">{t("now")}</h3>
-  <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-snug" data-i18n="status_desc">
+  <p class="text-sm text-teal-900 dark:text-teal-100 mt-2 leading-snug" data-i18n="status_desc">
     {t("status_desc")}
   </p>
-  <p class="text-xs text-slate-500 dark:text-slate-400 mt-4 flex items-center gap-2">
-    <i class="fas fa-location-dot text-accent-600 dark:text-accent-400"></i> IUT d'Orsay · Paris-Saclay
+  <p class="text-xs text-teal-800/70 dark:text-teal-200/70 mt-4 flex items-center gap-2">
+    <i class="fas fa-location-dot text-teal-600 dark:text-teal-300"></i> IUT d'Orsay · Paris-Saclay
   </p>
 </div>

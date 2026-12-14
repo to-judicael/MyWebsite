@@ -7,7 +7,7 @@
     --font-sans: 'Outfit', sans-serif;
     --font-serif: 'Playfair Display', serif;
 
-    /* Une seule couleur d'accent pour tout le site */
+    /* Couleur d'accent (liens, frise, boutons) */
     --color-accent-50: #ecfdf5;
     --color-accent-100: #d1fae5;
     --color-accent-200: #a7f3d0;
@@ -16,6 +16,23 @@
     --color-accent-600: #059669;
     --color-accent-700: #047857;
     --color-accent-900: #064e3b;
+
+    /* Couleurs pastel des blocs d'accueil */
+    --color-mint-100: #d4f5dd;
+    --color-mint-200: #bbf0c8;
+    --color-mint-900: #1a4a2b;
+    --color-sky-100: #cbecfd;
+    --color-sky-200: #a8defc;
+    --color-sky-900: #1e3a8a;
+    --color-indigo-100: #e0e7ff;
+    --color-indigo-200: #c7d2fe;
+    --color-indigo-900: #312e81;
+    --color-peach-100: #fcedd0;
+    --color-peach-200: #f9dbc0;
+    --color-peach-900: #7c2d12;
+    --color-rose-100: #fce7f3;
+    --color-rose-200: #fbcfe8;
+    --color-rose-900: #831843;
 
     --animate-fade-up: fade-up 0.6s ease-out both;
 

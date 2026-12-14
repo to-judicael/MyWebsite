@@ -17,7 +17,7 @@ export const translations = {
     now: "En ce moment",
     status_desc:
       "En 3e année de BUT Informatique, parcours Réalisation d'applications.",
-    lets_talk: "Parlons-en !",
+    contact_me: "Me contacter",
     my_projects: "Mes projets",
     internship: "Stage",
     open_to_work: "Disponible",
@@ -101,7 +101,7 @@ export const translations = {
     now: "Right now",
     status_desc:
       "Third year of a Computer Science BUT, application development track.",
-    lets_talk: "Let's talk!",
+    contact_me: "Get in touch",
     my_projects: "My projects",
     internship: "Internship",
     open_to_work: "Open to work",
